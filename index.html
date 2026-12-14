@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" data-palette="ultraviolet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="NEGUSBRINE — a personal corner of the internet for ideas, experiments, technology and curiosity.">
+  <title>NEGUSBRINE — The Quiet Signal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#090711; --bg-soft:#100c1c; --surface:rgba(24,18,39,.76);
+      --surface-strong:#191329; --text:#f4efff; --muted:#a79bb9;
+      --line:rgba(197,166,255,.17); --accent:#bd91ff; --accent-2:#8052d6;
+      --accent-rgb:189,145,255; --glow:rgba(150,103,238,.22);
+      --shadow:0 25px 90px rgba(0,0,0,.42); --good:#a9e7c4;
+      --serif:Georgia,serif;
+    }
+    html[data-palette="amethyst"] {
+      --bg:#100711; --bg-soft:#1d0d20; --surface:rgba(42,19,43,.76);
+      --surface-strong:#2b1530; --text:#fff0fb; --muted:#c3a2bc;
+      --line:rgba(255,157,226,.17); --accent:#f0a4df; --accent-2:#ad5aab;
+      --accent-rgb:240,164,223; --glow:rgba(210,91,181,.22); --good:#b4e6c2;
+    }
+    html[data-palette="midnight"] {
+      --bg:#071019; --bg-soft:#0c1b29; --surface:rgba(15,31,46,.78);
+      --surface-strong:#102337; --text:#edf7ff; --muted:#9db4c7;
+      --line:rgba(117,199,255,.17); --accent:#83d2ff; --accent-2:#438dbb;
+      --accent-rgb:131,210,255; --glow:rgba(65,160,220,.2); --good:#a9e7c4;
+    }
+    html[data-palette="ember"] {
+      --bg:#110b08; --bg-soft:#20120d; --surface:rgba(43,27,19,.78);
+      --surface-strong:#2c1b13; --text:#fff3e9; --muted:#c2a996;
+      --line:rgba(255,185,130,.17); --accent:#ffbd83; --accent-2:#bd7047;
+      --accent-rgb:255,189,131; --glow:rgba(230,132,75,.2); --good:#bce3ae;
+    }
+    html[data-palette="moss"] {
+      --bg:#080f0c; --bg-soft:#101c16; --surface:rgba(20,35,27,.78);
+      --surface-strong:#17271e; --text:#eff8ef; --muted:#a4b8a7;
+      --line:rgba(155,222,167,.17); --accent:#a9e6b2; --accent-2:#5b9c70;
+      --accent-rgb:169,230,178; --glow:rgba(89,173,111,.2); --good:#a9e7c4;
+    }
+    html[data-mode="light"] {
+      color-scheme:light;
+      --bg:#f3eff9; --bg-soft:#e9e1f3; --surface:rgba(255,255,255,.75);
+      --surface-strong:#fffaff; --text:#241a31; --muted:#71647f;
+      --line:rgba(79,55,111,.16); --glow:rgba(var(--accent-rgb),.14);
+      --shadow:0 25px 80px rgba(62,39,84,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;min-height:100vh;overflow-x:hidden;background:
+      radial-gradient(ellipse at 14% 8%,var(--glow),transparent 34%),
+      radial-gradient(ellipse at 88% 48%,rgba(var(--accent-rgb),.08),transparent 35%),
+      linear-gradient(145deg,var(--bg),var(--bg-soft) 58%,var(--bg));
+      color:var(--text);font-family:Manrope,sans-serif;transition:background .4s,color .4s}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.16;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+    #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.8}
+    a{color:inherit}
+    button{font:inherit}
+    .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;background:linear-gradient(90deg,var(--accent-2),var(--accent));box-shadow:0 0 16px var(--accent)}
+    .shell{width:min(1160px,calc(100% - 48px));margin:auto}
+    .mono{font-family:"DM Mono",monospace}
+    .muted{color:var(--muted)}
+    /* Opening loader */
+    .loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#090711;color:#f4efff;transition:opacity .8s ease,visibility .8s ease}
+    .loader.out{opacity:0;visibility:hidden}
+    .loader-core{width:min(360px,82vw);text-align:center}
+    .loader-mark{width:106px;height:106px;margin:0 auto 30px;position:relative;display:grid;place-items:center}
+    .loader-mark .ring{position:absolute;inset:0;border:1px solid rgba(189,145,255,.35);border-radius:50%;animation:spin 7s linear infinite}
+    .loader-mark .ring:before{content:"";position:absolute;top:9px;left:13px;width:7px;height:7px;border-radius:50%;background:#d8baff;box-shadow:0 0 18px #bd91ff}
+    .loader-mark .ring.two{inset:13px;border-style:dashed;animation:spin 12s linear infinite reverse;opacity:.65}
+    .loader-mark .glyph{font:700 38px "Space Grotesk",sans-serif;letter-spacing:-.12em;color:#e6d3ff;text-shadow:0 0 30px #9864e8}
+    .loader-word{font:700 24px "Space Grotesk",sans-serif;letter-spacing:.19em}
+    .loader-word span{color:#bd91ff}
+    .loader-sub{margin-top:10px;color:#9789aa;font:9px "DM Mono",monospace;letter-spacing:.24em;text-transform:uppercase}
+    .loader-track{height:2px;background:rgba(189,145,255,.16);margin:27px auto 0;overflow:hidden;width:180px}
+    .loader-track:after{content:"";display:block;width:45%;height:100%;background:#bd91ff;box-shadow:0 0 14px #bd91ff;animation:load 1.35s cubic-bezier(.6,0,.4,1) infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:23px 0;position:relative;z-index:30}
+    .brand{text-decoration:none;font:500 12px "DM Mono",monospace;letter-spacing:.19em;color:var(--muted)}
+    .brand b{color:var(--accent);font-weight:500}
+    .top-actions{display:flex;align-items:center;gap:9px}
+    .time-pill,.control-btn,.palette-trigger{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;backdrop-filter:blur(16px)}
+    .time-pill{padding:10px 13px;font:10px "DM Mono",monospace;color:var(--muted)}
+    .time-pill span{color:var(--accent)}
+    .control-btn{height:39px;min-width:39px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:10px "DM Mono",monospace;transition:.2s}
+    .control-btn:hover,.palette-trigger:hover{border-color:var(--accent);color:var(--accent)}
+    .palette-wrap{position:relative}
+    .palette-trigger{height:39px;padding:0 13px;display:flex;align-items:center;gap:9px;cursor:pointer;font:10px "DM Mono",monospace}
+    .palette-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+    .palette-menu{position:absolute;right:0;top:48px;width:190px;padding:8px;border:1px solid var(--line);border-radius:15px;background:var(--surface-strong);box-shadow:var(--shadow);display:none;z-index:60}
+    .palette-menu.open{display:grid;gap:4px}
+    .palette-option{display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--text);text-align:left;cursor:pointer;font:11px "DM Mono",monospace}
+    .palette-option:hover,.palette-option[aria-checked="true"]{background:var(--glow)}
+    .swatch{width:11px;height:11px;border-radius:50%;background:var(--swatch);box-shadow:0 0 9px var(--swatch)}
+    /* Signal strength meter */
+    .signal-meter{position:fixed;right:22px;top:22px;width:32px;height:32px;border:2px solid var(--line);border-radius:50%;background:var(--surface);display:grid;place-items:center;z-index:60;transition:.3s}
+    .signal-meter .bar{width:4px;height:4px;background:var(--accent);border-radius:2px;transition:.2s}
+    .signal-meter .empty{background:var(--muted)}
+    .signal-meter.visible .bar{height:calc(100% / 4 * var(--ratio,1));background:var(--accent)}
+    .signal-meter.visible .empty{height:calc(100% / 4 * (5-var(--ratio,1)));background:var(--muted)}
+    .signal-meter .pulse{position:absolute;top:2px;left:2px;width:28px;height:28px;border:2px solid var(--accent);border-radius:50%;opacity:0;animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%{opacity:.3;transform:scale(1)}50%{opacity .7;transform:scale(1.3)}100%{opacity:.3;transform:scale(1)}}
+    /* "Currently thinking" ticker */
+    .thinking-ticker{position:fixed;left:22px;bottom:22px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font:9px "DM Mono",monospace;color:var(--muted);white-space:nowrap;z-index:60;transition:.3s}
+    .thinking-ticker span{color:var(--accent);font-family:Manrope,sans-serif;margin:0 2px}
+    .thinking-ticker.hidden{display:none}
+    /* "Given up" chips */
+    .given-up-chip{border:1px solid var(--line);border-radius:99px;padding:6px 9px;color:var(--muted);font-size:9px;transition:.2s;margin-right:6px}
+    .given-up-chip:hover{border-color:var(--accent);color:var(--text);background:var(--glow)}
+    /* "Currently listening/reading" */
+    .now-playing,.now-reading{padding:12px 16px;border:1px solid var(--line);background:var(--surface);border-radius:16px;margin-top:12px;display:none}
+    .now-playing .symbol,.now-reading .symbol{width:16px;height:16px;border-radius:6px;display:grid;place-items:center;background:var(--glow);color:var(--accent);font-size:11px;margin-right:8px;flex-shrink:0}
+    .now-playing .title,.now-reading .title{font:600 11px "Space Grotesk",sans-serif;display:flex;flex-direction:column}
+    .now-playing .title small,.now-reading .title small{font:9px "DM Mono",monospace;color:var(--muted);margin-top:2px}
+    footer{padding:37px 0 29px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.08em}
+    .toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:160;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface-strong);color:var(--text);font:10px "DM Mono",monospace;transition:.25s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s;z-index:50;backdrop-filter:blur(14px)}
+    .back-top.visible{opacity:1;pointer-events:auto;transform:none}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.seen{opacity:1;transform:none}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:0;padding-top:55px}.visual{height:420px}.about-grid{grid-template-columns:1fr}.link-grid{grid-template-columns:repeat(2,1fr)}.interest-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.shell{width:calc(100% - 30px)}.topbar{padding:16px 0}.time-pill{display:none}.palette-trigger{font-size:9px}.hero{padding:48px 0 35px;min-height:auto}.visual{height:360px}.portrait-frame{width:220px}.float-note{font-size:8px}.section{padding:47px 0}.section-top{align-items:start;flex-direction:column}.now-panel,.ambience{grid-template-columns:1fr}.sound-controls{justify-content:space-between}.sound-caption{margin-top:0}footer{flex-direction:column}.toast{width:max-content;max-width:calc(100% - 30px);white-space:normal;text-align:center}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="loader" id="loader" aria-label="Loading NEGUSBRINE">
+    <div class="loader-core">
+      <div class="loader-mark"><div class="ring"></div><div class="ring two"></div><div class="glyph">N<span style="color:#bd91ff">.</span></div></div>
+      <div class="loader-word">NEGUS<span>BRINE</span></div>
+      <div class="loader-sub">tuning into the quiet signal</div>
+      <div class="loader-track"></div>
+    </div>
+  </div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="shell">
+    <!-- Signal strength meter -->
+    <div class="signal-meter" id="signalMeter" aria-label="Signal strength" role="status">
+      <div class="pulse"></div>
+      <div class="bar" style="--ratio:1"></div>
+      <div class="empty"></div>
+    </div>
+
+    <!-- "Currently thinking" ticker -->
+    <div class="thinking-ticker" id="thinkingTicker" aria-live="polite">
+      <span>thinking:</span> <span id="thinkingWord">everything</span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#top">N<span>.</span><b>B</b> &nbsp;/&nbsp; PERSONAL FREQUENCY</a>
+      <div class="top-actions">
+        <span class="time-pill"><span id="clock">--:--:--</span> &nbsp;LOCAL</span>
+        <div class="palette-wrap">
+          <button class="palette-trigger" id="paletteTrigger" aria-haspopup="true" aria-expanded="false"><span class="palette-dot"></span><span id="paletteName">ULTRAVIOLET</span>⌃</button>
+          <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Choose color palette">
+            <button class="palette-option" role="menuitemradio" aria-checked="true" data-palette="ultraviolet"><i class="swatch" style="--swatch:#bd91ff"></i>Ultraviolet</button>
+            <button class="palette-option" role="menuitemradio" aria-checked="false" data-palette="amethyst"><i class="swatch" style="--swatch:#f0a4df"></i>Amethyst</button>
+            <button class="palette-option" role="menuitemradio" aria-checked="false" data-palette="midnight"><i class="swatch" style="--swatch:#83d2ff"></i>Midnight</button>
+            <button class="palette-option" role="menuitemradio" aria-checked="false" data-palette="ember"><i class="swatch" style="--swatch:#ffbd83"></i>Ember</button>
+            <button class="palette-option" role="menuitemradio" aria-checked="false" data-palette="moss"><i class="swatch" style="--swatch:#a9e6b2"></i>Moss</button>
+          </div>
+        </div>
+        <button class="control-btn" id="modeToggle" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">☼</button>
+        <!-- Signal meter toggle -->
+        <button class="control-btn" id="signalToggle" aria-label="Toggle signal strength" title="Toggle signal strength">📡</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="reveal">
+          <div class="kicker">A PERSONAL FREQUENCY · EST. ONLINE</div>
+          <h1>NEGUS<span class="second">BRINE.</span></h1>
+          <div class="hero-line"><span id="typed"></span><span class="cursor-block"></span></div>
+          <p class="hero-copy">A small signal in a very loud internet. A place for questions, experiments, half-finished ideas and things worth getting curious about.</p>
+          <div class="hero-actions">
+            <a class="action primary" href="#links">Explore my corners <span>↗</span></a>
+            <a class="action" href="mailto:negusbrn@gmail.com">Send a signal <span>↗</span></a>
+          </div>
+          <div class="hero-foot"><i></i> TRANSMISSION ACTIVE &nbsp;·&nbsp; BUILT WITH CURIOSITY</div>
+        </div>
+        <div class="visual reveal" id="visual">
+          <div class="halo"></div>
+          <div class="float-note note-a"><strong>ARCH BTW</strong>BTW, I use Linux.</div>
+          <div class="float-note note-b"><strong>STATUS / ONLINE</strong>Somewhere on the internet</div>
+          <div class="portrait-frame" id="portraitFrame">
+            <img src="assets/negusbrine-avatar.jpeg" alt="NEGUSBRINE's illustrated avatar">
+            <div class="portrait-label">NEGUSBRINE / ONLINE</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- "Currently thinking" section -->
+      <section class="section reveal" id="thinking">
+        <div class="section-top"><div><div class="index">THINKING LOUD</div><h2>Currently thinking about</h2></div><div class="aside">a restless curiosity</div></div>
+        <div class="glass manifesto" style="grid-column: 1 / -1;">
+          <p class="big-thought" id="thinkingPhrase">I like pulling at the threads of things — ideas, systems, beliefs, and the technology we build around them.</p>
+          <div class="chips" id="thinkingChips">
+            <!-- Filled dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="about">
+        <div class="section-top"><div><div class="index">01 — THE HUMAN BEHIND THE TAB</div><h2>Not a finished product.</h2></div><div class="aside">CURIOSITY OVER CERTAINTY</div></div>
+        <div class="about-grid">
+          <div class="glass manifesto"><p class="big-thought">I like pulling at the threads of things — ideas, systems, beliefs, and the technology we build around them.</p>This is my little corner to collect what I am learning, make things, ask better questions and occasionally disappear down a very specific rabbit hole.</div>
+          <div class="glass radar"><h3>FREQUENCIES I TUNE INTO</h3><div class="chips">
+            <span class="chip">Religion</span><span class="chip">Philosophy</span><span class="chip">Ideology</span><span class="chip">Arch Linux</span><span class="chip">Open source</span><span class="chip">Python</span><span class="chip">Artificial intelligence</span><span class="chip">Cybersecurity</span><span class="chip">Self-hosting</span><span class="chip">Hardware</span><span class="chip">Gaming</span><span class="chip">Entrepreneurship</span>
+          </div></div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="links">
+        <div class="section-top"><div><div class="index">02 — OTHER PLACES I EXIST</div><h2>Find the signal elsewhere.</h2></div><div class="aside">SAME HUMAN, DIFFERENT TABS</div></div>
+        <div class="link-grid">
+          <a class="glass link-card" href="https://www.instagram.com/negusbrine/" target="_blank" rel="noopener noreferrer"><span class="link-icon">◎</span><strong>Instagram</strong><small>@negusbrine ↗</small></a>
+          <a class="glass link-card" href="https://github.com/negusbrine" target="_blank" rel="noopener noreferrer"><span class="link-icon">⌘</span><strong>GitHub</strong><small>negusbrine ↗</small></a>
+          <a class="glass link-card" href="mailto:negusbrn@gmail.com"><span class="link-icon">↗</span><strong>Email</strong><small>Say hello ↗</small></a>
+          <button class="glass link-card discord" id="discordCopy"><span class="link-icon">◈</span><strong>Discord</strong><small>negusbrine · click to copy</small></button>
+        </div>
+      </section>
+
+      <section class="section reveal" id="interests">
+        <div class="section-top"><div><div class="index">03 — OPEN TABS</div><h2>Things currently on my mind.</h2></div></div>
+        <div class="interest-grid">
+          <div class="glass interest">Linux & Arch Linux</div><div class="glass interest">Open-source software</div><div class="glass interest">Programming / Python</div><div class="glass interest">Artificial intelligence</div>
+          <div class="glass interest">Cybersecurity</div><div class="glass interest">Self-hosting</div><div class="glass interest">Technology & hardware</div><div class="glass interest">Entrepreneurship</div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="now">
+        <div class="section-top"><div><div class="index">04 — CURRENT TRANSMISSION</div><h2>At this point in time.</h2></div><div class="aside">SUBJECT TO CHANGE</div></div>
+        <div class="glass now-panel"><div><h3>Learning. Building. Questioning.</h3><p>Exploring open technology, building small projects, learning how systems work and following interesting questions wherever they lead. The internet is a pretty big place — might as well explore it.</p></div><span class="status-tag">● IN PROGRESS</span></div>
+        <!-- "Currently listening" -->
+        <div class="now-playing" id="nowPlaying" aria-label="Currently listening">
+          <div class="symbol">◉</div><div><div class="title">soft ambient drift</div><small id="nowPlayingText">A gentle, slow-moving soundscape. Starts only when you ask.</small></div>
+        </div>
+        <!-- "Currently reading" -->
+        <div class="now-reading" id="nowReading" aria-label="Currently reading">
+          <div class="symbol">📖</div><div><div class="title">nothing much yet</div><small>Check back later — I disappear down rabbit holes.</small></div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="terminal">
+        <div class="section-top"><div><div class="index">05 — THE BACK CHANNEL</div><h2>Talk to the little terminal.</h2></div><div class="aside">PRESS / TO FOCUS</div></div>
+        <div class="glass terminal">
+          <div class="terminal-head"><i></i><i></i><i></i><span style="margin-left:8px">negusbrine@signal: ~</span></div>
+          <div class="terminal-body" id="terminalOutput">
+            <div>Connection established. Welcome, visitor.</div><div>Type <span class="prompt">help</span> to inspect available commands.</div>
+            <div><span class="prompt">guest@negusbrine:~$ </span><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false" placeholder="enter a command..."></div>
+            <div class="terminal-hint">help · about · interests · links · date · uptime · clear · sudo</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="ambience">
+        <div class="section-top"><div><div class="index">06 — A MOMENT OF QUIET</div><h2>Take a breath.</h2></div><div class="aside">OPTIONAL AMBIENT SOUND</div></div>
+        <div class="glass ambience" id="ambiencePanel">
+          <div class="ambience-info"><div class="sound-symbol">✧</div><div><strong>Soft ambient drift</strong><small id="soundStatus">A gentle, slow-moving soundscape. Starts only when you ask.</small></div></div>
+          <div class="sound-controls">
+            <div class="sound-wave" aria-hidden="true"><i style="--h:8px;--i:1"></i><i style="--h:17px;--i:2"></i><i style="--h:11px;--i:3"></i><i style="--h:22px;--i:4"></i><i style="--h:14px;--i:5"></i><i style="--h:20px;--i:6"></i><i style="--h:9px;--i:7"></i></div>
+            <input class="volume" id="volume" type="range" min="0" max="100" value="28" aria-label="Ambient sound volume">
+            <button class="sound-button" id="soundToggle">▶ Begin</button>
+          </div>
+          <div class="sound-caption">GENERATED LOCALLY IN YOUR BROWSER · NO AUDIO FILES OR EXTERNAL STREAMS</div>
+        </div>
+      </section>
+
+      <!-- "Given up" micro-section -->
+      <section class="section reveal" id="givenup">
+        <div class="section-top"><div><div class="index">THINGS I'VE GIVEN UP</div><h2>Occasional pivots.</h2></div><div class="aside">permission to change</div></div>
+        <div class="glass manifesto" style="grid-column: 1 / -1; padding: 20px;">
+          <p class="big-thought" style="margin-bottom: 14px;">Not everything sticks. And that's okay.</p>
+          <div class="chips" id="givenUpChips">
+            <!-- Filled dynamically -->
+          </div>
+          <p class="muted" style="margin-top: 10px; font-size: 11px;">Sometimes I start something and realize it's not the right thread. I pull away, keep what felt useful, and look for the next curiosity. <strong>This is a signal of growth, not failure.</strong></p>
+        </div>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> NEGUSBRINE. MADE OF CURIOSITY.</span><span>LOCAL TIME: <span id="footerClock" style="color:var(--accent)">--:--</span></span><span>KEEP QUESTIONING ↗</span></footer>
+  </div>
+  <button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Subtle starfield, with reduced-motion support.
+    const sky=document.getElementById('sky'),ctx=sky.getContext('2d');
+    let stars=[],w=0,h=0,starFrame;
+    const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function resizeSky(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;sky.width=w*dpr;sky.height=h*dpr;sky.style.width=w+'px';sky.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(105,Math.floor(w*h/10000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.25+.25,a:Math.random()*.55+.12,p:Math.random()*6,s:Math.random()*.0015+.0005}));}
+    function drawSky(t=0){ctx.clearRect(0,0,w,h);for(const s of stars){ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(211,190,255,${s.a*(.72+.28*Math.sin(t*s.s+s.p))})`;ctx.fill()}if(!reduceMotion)starFrame=requestAnimationFrame(drawSky);}
+    resizeSky();drawSky();addEventListener('resize',resizeSky);
+
+    // Opening sequence: no artificial delay after page load.
+    addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),500));
+
+    // Clock and footer year.
+    function clock(){const now=new Date(),t=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('clock').textContent=t;document.getElementById('footerClock').textContent=t;document.getElementById('year').textContent=now.getFullYear();}
+    clock();setInterval(clock,1000);
+
+    // Palette picker and mode toggle; both persist locally.
+    const paletteNames={ultraviolet:'ULTRAVIOLET',amethyst:'AMETHYST',midnight:'MIDNIGHT',ember:'EMBER',moss:'MOSS'};
+    const root=document.documentElement,paletteMenu=document.getElementById('paletteMenu'),paletteTrigger=document.getElementById('paletteTrigger');
+    const savedPalette=localStorage.getItem('negus-palette');
+    if(savedPalette&&paletteNames[savedPalette])root.dataset.palette=savedPalette;
+    function refreshPalette(){const p=root.dataset.palette||'ultraviolet';document.getElementById('paletteName').textContent=paletteNames[p];document.querySelectorAll('.palette-option').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.palette===p)));}
+    refreshPalette();
+    paletteTrigger.addEventListener('click',()=>{const open=paletteMenu.classList.toggle('open');paletteTrigger.setAttribute('aria-expanded',String(open));});
+    document.querySelectorAll('.palette-option').forEach(b=>b.addEventListener('click',()=>{root.dataset.palette=b.dataset.palette;localStorage.setItem('negus-palette',b.dataset.palette);refreshPalette();paletteMenu.classList.remove('open');paletteTrigger.setAttribute('aria-expanded','false');showToast(`${paletteNames[b.dataset.palette]} palette activated`);}));
+    document.addEventListener('click',e=>{if(!e.target.closest('.palette-wrap')){paletteMenu.classList.remove('open');paletteTrigger.setAttribute('aria-expanded','false');}});
+    const modeToggle=document.getElementById('modeToggle');
+    if(localStorage.getItem('negus-mode')==='light')root.dataset.mode='light';
+    function modeIcon(){modeToggle.textContent=root.dataset.mode==='light'?'☾':'☼';}
+    modeIcon();
+    modeToggle.addEventListener('click',()=>{if(root.dataset.mode==='light')delete root.dataset.mode;else root.dataset.mode='light';localStorage.setItem('negus-mode',root.dataset.mode||'dark');modeIcon();});
+
+    // Rotating type line.
+    const lines=['Question everything. Stay curious.','Ideas are worth exploring.','BTW, I use Arch.','Building my own little corner.'];
+    let lineIndex=0,letter=0,erase=false;const typed=document.getElementById('typed');
+    function type(){const s=lines[lineIndex];typed.textContent=s.slice(0,letter);if(!erase&&letter<s.length){letter++;setTimeout(type,62)}else if(!erase){erase=true;setTimeout(type,1450)}else if(letter>0){letter--;setTimeout(type,27)}else{erase=false;lineIndex=(lineIndex+1)%lines.length;setTimeout(type,300)}}
+    type();
+
+    // Avatar tilt and custom pointer, only on fine pointers.
+    const portrait=document.getElementById('portraitFrame');
+    if(matchMedia('(pointer:fine)').matches){addEventListener('mousemove',e=>{const r=portrait.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(e.clientX>r.left-75&&e.clientX<r.right+75&&e.clientY>r.top-75&&e.clientY<r.bottom+75)portrait.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`;else portrait.style.transform='rotateY(0) rotateX(0)';});}
+
+    // Small notification and Discord copy.
+    const toast=document.getElementById('toast');let toastTimer;
+    function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);}
+    document.getElementById('discordCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('negusbrine');showToast('Discord username copied.')}catch{showToast('Discord: negusbrine')}});
+
+    // Terminal: textContent prevents typed input from being interpreted as markup.
+    const commandInput=document.getElementById('command'),terminal=document.getElementById('terminalOutput'),openedAt=Date.now();
+    const commands={
+      help:'Commands: help, about, interests, links, date, uptime, clear, sudo',
+      about:'NEGUSBRINE — religion, philosophy, ideology, technology and gaming.',
+      interests:'Arch Linux · Open source · Python · AI · Cybersecurity · Self-hosting · Hardware · Entrepreneurship',
+      links:'Instagram: instagram.com/negusbrine/ | GitHub: github.com/negusbrine | Email: negusbrn@gmail.com | Discord: negusbrine',
+      date:()=>new Date().toString(),
+      uptime:()=>{const s=Math.floor((Date.now()-openedAt)/1000);return `This page has been open for ${Math.floor(s/60)}m ${s%60}s.`},
+      sudo:'Guest privileges are quite enough for this little corner. :)'
+    };
+    function execute(raw){const cmd=raw.trim().toLowerCase(),row=document.createElement('div'),p=document.createElement('span'),v=document.createElement('span');p.className='prompt';p.textContent='guest@negusbrine:~$ ';v.textContent=raw;row.append(p,v);terminal.insertBefore(row,commandInput.parentElement);
+      if(cmd==='clear'){[...terminal.children].forEach(el=>{if(el!==commandInput.parentElement)el.remove()});}
+      else{const result=document.createElement('div');result.textContent=cmd in commands?(typeof commands[cmd]==='function'?commands[cmd]():commands[cmd]):`command not found: ${cmd||'(empty)'}`;terminal.insertBefore(result,commandInput.parentElement);}
+      commandInput.value='';terminal.scrollTop=terminal.scrollHeight;}
+    commandInput.addEventListener('keydown',e=>{if(e.key==='Enter')execute(commandInput.value);});
+    addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();document.getElementById('terminal').scrollIntoView({behavior:'smooth'});setTimeout(()=>commandInput.focus(),350);}});
+
+    // A gentle, generated ambient pad with slow evolving tones and soft shimmer.
+    let audio=null,master=null,voices=[],ambientOn=false;
+    function createAmbience(){
+      audio=new(window.AudioContext||window.webkitAudioContext)();
+      master=audio.createGain();master.gain.value=0;master.connect(audio.destination);
+      const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=850;filter.Q.value=.35;filter.connect(master);
+      const frequencies=[110,164.81,220,329.63];
+      frequencies.forEach((hz,i)=>{const osc=audio.createOscillator(),gain=audio.createGain(),pan=audio.createStereoPanner();osc.type=i===3?'sine':'triangle';osc.frequency.value=hz;gain.gain.value=[.22,.12,.09,.035][i];pan.pan.value=(i-1.5)*.35;osc.connect(gain).connect(pan).connect(filter);osc.start();voices.push({osc,gain});});
+      const shimmer=audio.createOscillator(),shimmerGain=audio.createGain(),shimmerFilter=audio.createBiquadFilter();
+      shimmer.type='sine';shimmer.frequency.value=523.25;shimmerGain.gain.value=.012;shimmerFilter.type='lowpass';shimmerFilter.frequency.value=1200;
+      shimmer.connect(shimmerGain).connect(shimmerFilter).connect(master);shimmer.start();voices.push({osc:shimmer,gain:shimmerGain});
+    }
+    const soundButton=document.getElementById('soundToggle'),volume=document.getElementById('volume'),ambiencePanel=document.getElementById('ambiencePanel');
+    function setVolume(){if(!audio)return;const v=Number(volume.value)/100;master.gain.setTargetAtTime(v*.34,audio.currentTime,1.2);}
+    soundButton.addEventListener('click',async()=>{if(!ambientOn){if(!audio)createAmbience();await audio.resume();setVolume();ambientOn=true;soundButton.textContent='Ⅱ Pause';document.getElementById('soundStatus').textContent='Ambient drift is playing. Keep the volume comfortable.';ambiencePanel.classList.add('playing');}
+      else{master.gain.setTargetAtTime(0,audio.currentTime,.8);ambientOn=false;soundButton.textContent='▶ Begin';document.getElementById('soundStatus').textContent='Paused. Enjoy the quiet.';ambiencePanel.classList.remove('playing');}});
+    volume.addEventListener('input',setVolume);
+
+    // Thinking ticker + given-up chips + now-playing/now-reading.
+    const thinkingTicker=document.getElementById('thinkingTicker'),thinkingWord=document.getElementById('thinkingWord'),thinkingPhrase=document.getElementById('thinkingPhrase'),thinkingChips=document.getElementById('thinkingChips');
+    const givenUpChips=document.getElementById('givenUpChips');
+    const nowPlaying=document.getElementById('nowPlaying'),nowPlayingText=document.getElementById('nowPlayingText'),nowReading=document.getElementById('nowReading');
+
+    // Thinking words that rotate slowly.
+    const thinkingWords=['everything','something','anything','nothing','everything again'];
+    let thinkingIdx=0,thinkingTimer;
+    function startThinking(){thinkingIdx=(thinkingIdx+1)%thinkingWords.length;thinkingWord.textContent=thinkingWords[thinkingIdx];thinkingTimer=setTimeout(startThinking,3000);}
+    startThinking();
+
+    // Thinking phrase + chips that morph.
+    const thinkingPhrases=['I like pulling at the threads of things.','What if we built...','Lately I am wondering about','What does it mean when','Back to the beginning of'],
+    const thinkingChipsDefault=['Religion','Philosophy','Ideology','Arch Linux','Open source','Python','Artificial intelligence','Cybersecurity','Self-hosting','Hardware','Gaming','Entrepreneurship'];
+    const givenUpDefault=['That one framework everyone hates','A side project I started in 2022','The perfect tech stack','Learning that one language','The idea of "launching" someday','Over-optimizing for performance'];
+    
+    function updateThinking(){thinkingPhrase.textContent=thinkingPhrases[Math.floor(Math.random()*thinkingPhrases.length)];
+      // Thinking chips: show 6 random from the full list.
+      thinkingChips.innerHTML='';
+      const thinkingSamples=thinkingChipsDefault.sort(()=>Math.random()-1).slice(0,6);
+      thinkingSamples.forEach(tag=>{
+        const el=document.createElement('span');el.className='chip';el.textContent=tag;thinkingChips.appendChild(el);
+      });
+    }
+    setInterval(updateThinking, 8000);
+
+    // Given-up chips.
+    function renderGivenUp(){
+      givenUpChips.innerHTML='';
+      const samples=givenUpDefault.sort(()=>Math.random()-1).slice(0,5);
+      samples.forEach(tag=>{
+        const el=document.createElement('span');el.className='given-up-chip';el.textContent=tag;givenUpChips.appendChild(el);
+      });
+    }
+    renderGivenUp();
+
+    // Now playing / reading state.
+    const listeningThemes=['soft ambient drift','keyboard whispers','ocean frequencies','quiet static','drifting strings'];
+    const readingScratchpads=['nothing much yet','a philosophy paper I keep returning to','a book on systems thinking','notes on self-hosting','a poetry fragment'];
+    
+    function updateNowPlaying(){const theme=listeningThemes[Math.floor(Math.random()*listeningThemes.length)];nowPlayingText.textContent=theme;nowPlaying.style.display='block';}
+    function updateNowReading(){const pad=readingScratchpads[Math.floor(Math.random()*readingScratchpads.length)];nowReading.innerHTML=`<div class="title">${pad}</div><small>Check back later — I disappear down rabbit holes.</small>`;nowReading.style.display='block';}
+    setInterval(()=>{const prob=Math.random();if(prob<.4)updateNowPlaying();else if(prob<.7)updateNowReading();else{nowPlaying.style.display='none';nowReading.style.display='none';}}, 5000);
+
+    // Signal meter pulse + optional toggle.
+    const signalMeter=document.getElementById('signalMeter'),signalToggle=document.getElementById('signalToggle');
+    let signalVisible=true;
+    function updateSignal(ratio){signalMeter.style.setProperty('--ratio',ratio||1);signalMeter.classList.toggle('visible',ratio>0);}
+    updateSignal(1);
+    signalToggle.addEventListener('click',()=>{signalVisible=!signalVisible;signalMeter.classList.toggle('visible',signalVisible);showToggleSignalText();});
+    function showToggleSignalText(){signalMeter.textContent=signalVisible?'signal: ON':'signal: OFF';setTimeout(()=>{signalMeter.textContent='';},1200);}
+
+    // Reading progress, back-to-top and section reveal.
+    const progress=document.getElementById('progress'),backTop=document.getElementById('backTop');
+    function scrollEffects(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';backTop.classList.toggle('visible',scrollY>500);}
+    addEventListener('scroll',scrollEffects,{passive:true});scrollEffects();
+    backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+    if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');io.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
+    else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('seen'));
+
+    console.log('%cNEGUSBRINE.','font:700 22px Space Grotesk;color:#bd91ff');
+    console.log('You found the back channel. Stay curious.');
+  </script>
+</body>
+</html>
