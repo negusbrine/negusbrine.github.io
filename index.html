@@ -303,7 +303,7 @@
     resizeSky();drawSky();addEventListener('resize',resizeSky);
 
     // Opening sequence: no artificial delay after page load.
-    addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),500));
+    addEventListener('load',()=>setTimeout(()=>{const l=document.getElementById("loader");if(l){l.classList.add("out");setTimeout(()=>l.style.display="none",800)}}(), 300));
 
     // Clock and footer year.
     function clock(){const now=new Date(),t=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('clock').textContent=t;document.getElementById('footerClock').textContent=t;document.getElementById('year').textContent=now.getFullYear();}
